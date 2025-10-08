@@ -1,0 +1,28 @@
+@using Xota.Radio.Helpers
+@using Xota.Radio.Models
+
+<MudItem>
+    <MudPaper Height="@Height" Width="@Width" Class="pa-4" Style="@($"background:{ViewHelpers.GetXColor(XotaItem.Source)}")" Elevation="6">
+        <MudText>
+            @if (ViewHelpers.IsX(XotaItem.Source, "POTA")) {<MudIcon Icon="@Icons.Material.Filled.Park" Title="POTA" />} 
+            @if (ViewHelpers.IsX(XotaItem.Source, "SOTA")) {<MudIcon Icon="@Icons.Material.Filled.NordicWalking" Title="SOTA" />} 
+            @if (ViewHelpers.IsX(XotaItem.Source, "RaDAR")) {<MudIcon Icon="@Icons.Material.Filled.Radar" Title="RADAR" />} 
+            Activator: @XotaItem.ActivatorCallsign
+        </MudText>
+        <MudText>Band: @ViewHelpers.ConvertBand(XotaItem.Band)</MudText>
+        <MudText>Mode: @XotaItem.Mode</MudText>
+        <MudText>Frequency: @ViewHelpers.FormatFrequency(XotaItem.Frequency)</MudText>
+        <MudText>Location:<br />@XotaItem.LocationDetails</MudText>
+    </MudPaper>
+</MudItem>
+
+@code{
+    [Parameter]
+    public required XotaResponse XotaItem {get; set;}
+
+    [Parameter]
+    public string Height {get; set;} = "225px";
+
+    [Parameter]
+    public string Width {get; set;} = "300px";
+}

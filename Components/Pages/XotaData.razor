@@ -1,0 +1,37 @@
+﻿@page "/xota"
+@using Xota.Radio.Services
+@using Xota.Radio.Models
+
+@using Xota.Radio.Components.Components
+@inject IXotaService xotaService
+
+
+<PageTitle>Xota Data</PageTitle>
+
+<MudText Typo="Typo.h3" GutterBottom="true">Xota List</MudText>
+<MudText Typo="Typo.body1" Class="mb-8">List of all *OTA activators currently.</MudText>
+
+@if (_xotaItems == null)
+{
+    <MudProgressCircular Color="Color.Default" Indeterminate="true" />
+}
+else
+{
+  @* <XotaListTable @bind-XotaItems=_xotaItems /> *@
+
+  <XotaCards @bind-XotaItems=_xotaItems />
+}
+
+@code {
+    private XotaResponse[]? _xotaItems;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // Simulate asynchronous loading to demonstrate a loading indicator
+        if (firstRender)
+        {
+            _xotaItems = await xotaService.GetXotaItems();
+            StateHasChanged();
+        }
+    }
+}

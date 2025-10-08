@@ -1,0 +1,33 @@
+@using Xota.Radio.Helpers
+@using Xota.Radio.Models
+
+<MudTable Items="XotaItems" Hover="true" SortLabel="Sort By" Elevation="0" AllowUnsorted="false">
+    <HeaderContent>
+        <MudTh><MudTableSortLabel InitialDirection="SortDirection.Ascending" SortBy="new Func<XotaResponse, object>(x=>x.ActivatorCallsign)">Callsign</MudTableSortLabel></MudTh>
+        <MudTh><MudTableSortLabel SortBy="new Func<XotaResponse, object>(x=>x.Source)">Source</MudTableSortLabel></MudTh>
+        <MudTh><MudTableSortLabel SortBy="new Func<XotaResponse, object>(x=>x.Band)">Band</MudTableSortLabel></MudTh>
+        <MudTh><MudTableSortLabel SortBy="new Func<XotaResponse, object>(x=>x.Frequency)">Frequency</MudTableSortLabel></MudTh>
+        <MudTh><MudTableSortLabel SortBy="new Func<XotaResponse, object>(x=>x.Mode!)">Mode</MudTableSortLabel></MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="Callsign">@context.ActivatorCallsign</MudTd>
+        <MudTd DataLabel="Source">
+            @if (ViewHelpers.IsX(context.Source, "POTA")) {<MudIcon Icon="@Icons.Material.Filled.Park" Title="POTA" />}
+            @if (ViewHelpers.IsX(context.Source, "SOTA")) {<MudIcon Icon="@Icons.Material.Filled.NordicWalking" Title="SOTA" />}
+            @if (ViewHelpers.IsX(context.Source, "RaDAR")) {<MudIcon Icon="@Icons.Material.Filled.Radar" Title="RADAR" />}
+        </MudTd>
+        <MudTd DataLabel="Band">@ViewHelpers.ConvertBand(context.Band)</MudTd>
+        <MudTd DataLabel="Frequency">@ViewHelpers.FormatFrequency(context.Frequency)</MudTd>
+        <MudTd DataLabel="Mode">@context.Mode</MudTd>
+    </RowTemplate>
+    <PagerContent>
+        <MudTablePager PageSizeOptions="new int[]{50, 100}" />
+    </PagerContent>
+</MudTable>
+
+@code{
+    [Parameter]
+    public XotaResponse[]? XotaItems {get; set;}
+    [Parameter]
+    public EventCallback<XotaResponse[]?> XotaItemsChanged { get; set; }
+}

@@ -1,0 +1,16 @@
+@using Xota.Radio.Helpers
+@using Xota.Radio.Models
+
+<MudGrid Spacing="6" Justify="Justify.Center">
+    @foreach (XotaResponse item in XotaItems)
+    {
+        <XotaCard XotaItem="@item" Height="250px" Width="500px" />
+    }
+</MudGrid>
+
+@code{
+    [Parameter]
+    public required XotaResponse[] XotaItems {get; set;}
+    [Parameter]
+    public EventCallback<XotaResponse[]> XotaItemsChanged { get; set; }
+}
