@@ -15,11 +15,18 @@ public static class HttpClientConfiguration
             var settings = serviceProvider
                 .GetRequiredService<IOptions<XotaApiOptions>>().Value;
 
-            client.DefaultRequestHeaders.Accept.Clear();
-            client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-            client.DefaultRequestHeaders.Add("User-Agent", "Xota.Radio");
-
             client.BaseAddress = new Uri(settings.Url);
+        });
+
+        builder.Services.ConfigureHttpClientDefaults(builder =>
+        {
+            builder.AddStandardResilienceHandler();
+            builder.ConfigureHttpClient(client =>
+            {
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Add("User-Agent", "Xota.Radio");
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+            });
         });
 
         return builder;
